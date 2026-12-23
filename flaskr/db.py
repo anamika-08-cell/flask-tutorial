@@ -15,7 +15,7 @@ def get_db():
 
     return g.db
 
-def close_db():
+def close_db(e=None):
     db = g.pop('db', None)
 
     if db is not None:
@@ -41,4 +41,4 @@ sqlite3.register_converter(
 #it's connecting  main application with functions those bind with db.
 def init_app(app):
     app.teardown_appcontext(close_db)
-    app.cli.add_Command(init_db_command)
+    app.cli.add_command(init_db_command)
