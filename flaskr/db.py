@@ -21,6 +21,7 @@ def close_db():
     if db is not None:
         db.close()
 
+# to make database table in empty file using this function.
 def init_db():
     db = get_db()
 
@@ -36,3 +37,8 @@ def init_db_command():
 sqlite3.register_converter(
     "timestamp", lambda v: datetime.fromisoformat(v.decode())
 )  
+
+#it's connecting  main application with functions those bind with db.
+def init_app(app):
+    app.teardown_appcontext(close_db)
+    app.cli.add_Command(init_db_command)
